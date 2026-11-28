@@ -10,6 +10,6 @@
     "requireAnnotations": true
   },
   "client": [
-    "ThaumonomiconBrowserScreenMixin"
+    "client.TTTooltipRendererMixin"
   ]
 }

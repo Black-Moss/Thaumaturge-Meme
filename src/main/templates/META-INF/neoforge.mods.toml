@@ -35,3 +35,10 @@ type = "required"
 versionRange = "[${thaumaturge_version},)"
 ordering = "NONE"
 side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "thaumicbases"
+type = "optional"
+versionRange = "[${thaumic_bases_version},)"
+ordering = "AFTER"
+side = "BOTH"
