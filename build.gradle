@@ -33,6 +33,11 @@ repositories {
         name = 'Curse Maven'
         url = 'https://cursemaven.com'
     }
+
+    maven {
+        name = "Illusive Soulworks"
+        url = "https://maven.theillusivec4.top/"
+    }
 }
 
 base {
@@ -90,11 +95,24 @@ configurations {
 }
 
 dependencies {
+    // Lithostitched
+    implementation "maven.modrinth:lithostitched:${lithostitched_version}-neoforge-21.1"
+
+    // Thaumaturge
+    implementation "curse.maven:thaumaturge-1628024:${thaumaturge_id}"
+
+    // Thaumic Bases
+    implementation "curse.maven:thaumic-bases-unofficial-293406:${thaumic_bases_id}"
+
     // JEI
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
     runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+
+    // Curios
+    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -108,7 +126,9 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_license            : mod_license,
             mod_version            : mod_version,
             mod_authors            : mod_authors,
-            mod_description        : mod_description
+            mod_description        : mod_description,
+            thaumaturge_version    : thaumaturge_version,
+            thaumic_bases_version  : thaumic_bases_version
     ]
     inputs.properties replaceProperties
     expand replaceProperties
@@ -132,7 +152,7 @@ publishing {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' 
+    options.encoding = 'UTF-8'
 }
 
 idea {

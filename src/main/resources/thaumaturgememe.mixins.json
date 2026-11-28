@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "com.blackmoss.averylooongmodname.mixin",
+  "package": "com.blackmoss.thaumaturgememe.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [],
   "injectors": {
@@ -8,5 +8,8 @@
   },
   "overwrites": {
     "requireAnnotations": true
-  }
+  },
+  "client": [
+    "ThaumonomiconBrowserScreenMixin"
+  ]
 }

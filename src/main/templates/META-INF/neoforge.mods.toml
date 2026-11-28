@@ -1,7 +1,7 @@
 modLoader = "javafml"
 loaderVersion = "${loader_version_range}"
 license = "${mod_license}"
-issueTrackerURL = "https://github.com/Black-Moss/Moss-Mod-Template/issues"
+issueTrackerURL = "https://github.com/Black-Moss/Thaumaturge-Meme/issues"
 
 [[mods]]
 modId = "${mod_id}"
@@ -10,7 +10,7 @@ displayName = "${mod_name}"
 logoFile = "logo.png"
 authors = "${mod_authors}"
 description = "${mod_description}"
-displayURL = "https://www.curseforge.com/minecraft/mc-mods/Moss-Mod-Template"
+displayURL = "https://www.curseforge.com/minecraft/mc-mods/thaumaturge-meme"
 
 [[mixins]]
 config = "${mod_id}.mixins.json"
@@ -26,5 +26,12 @@ side = "BOTH"
 modId = "minecraft"
 type = "required"
 versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "thaumaturge"
+type = "required"
+versionRange = "[${thaumaturge_version},)"
 ordering = "NONE"
 side = "BOTH"
