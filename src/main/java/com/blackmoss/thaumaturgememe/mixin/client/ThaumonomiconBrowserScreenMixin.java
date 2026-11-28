@@ -27,12 +27,12 @@ public class ThaumonomiconBrowserScreenMixin {
         if (component.getContents() instanceof TranslatableContents translatable) {
             String key = translatable.getKey();
             Language language = Language.getInstance();
-            if (language.has(key + ".text")) {
+            if (language.has(key + ".meme")) {
                 return Optional.of(key);
             }
             if (key.endsWith(".title")) {
                 String base = key.substring(0, key.length() - ".title".length());
-                if (language.has(base + ".text")) {
+                if (language.has(base + ".meme")) {
                     return Optional.of(base);
                 }
 
@@ -73,7 +73,7 @@ public class ThaumonomiconBrowserScreenMixin {
             return;
         }
 
-        String subtitleKey = nameKey.get() + ".text";
+        String subtitleKey = nameKey.get() + ".meme";
         Language language = Language.getInstance();
         if (!language.has(subtitleKey)) {
             return;
