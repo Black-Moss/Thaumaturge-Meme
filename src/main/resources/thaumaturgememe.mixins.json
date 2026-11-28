@@ -2,7 +2,9 @@
   "required": true,
   "package": "com.blackmoss.thaumaturgememe.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": [],
+  "mixins": [
+    "ThaumonomiconBrowserScreenMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },
